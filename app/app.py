@@ -116,7 +116,34 @@ with st.sidebar:
     st.write(f"語言模型：`{MODEL}`")
     st.write(f"條文數：{len(chunks)}，每題取前 {TOP_K} 名")
 
-question = st.text_input("你的問題", placeholder="例如：每學期申請停修科目以幾科為限？")
+EXAMPLE_QUESTIONS = [
+    ("停修科目上限", "每學期申請停修科目以幾科為限？"),
+    ("心理健康假", "心理健康假一學期最多可以請幾天？"),
+    ("圖書借期", "大學部學生借書可以借幾天？"),
+]
+
+
+def choose_example(question):
+    st.session_state["question"] = question
+
+
+# 自訂介面：加入課程範例題，點一下就能帶入問題。
+st.markdown("### 試試範例問題")
+example_columns = st.columns(len(EXAMPLE_QUESTIONS))
+for i, (label, example) in enumerate(EXAMPLE_QUESTIONS):
+    example_columns[i].button(
+        label,
+        key=f"example_{i}",
+        on_click=choose_example,
+        args=(example,),
+        use_container_width=True,
+    )
+
+question = st.text_input(
+    "你的問題",
+    placeholder="例如：每學期申請停修科目以幾科為限？",
+    key="question",
+)
 
 if st.button("送出", type="primary") and question.strip():
     try:
