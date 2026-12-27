@@ -69,3 +69,12 @@
 - [x] **11 題測試**：答對 6 / 8；校規沒有答案時說找不到 3 / 3。hit@5 為 6 / 8；Q04 evidence 已改成借期片段。
 - [x] **自訂 3 題並查證**：核對生成答案與校規；第 1、2 題答案未完全依據提供的條文，第 3 題正確拒答。
 - [x] （自學）Streamlit 網頁介面 `app/app.py`
+
+### Streamlit app
+
+From the project root, install the dependencies and start the app:
+
+```powershell
+pip install -r requirements.txt
+streamlit run app/app.py
+```
